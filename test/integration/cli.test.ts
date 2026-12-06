@@ -192,17 +192,10 @@ describe('cli', () => {
   });
 
   describe('stdio=inherit with sustained output (regression test)', () => {
-    const MAX_DURATION = 60 * 1000;
     const FIXTURE_SUSTAINED = path.join(__dirname, '..', 'fixtures', 'sustained-output');
 
-    it('should process all packages without hanging', function (done) {
-      this.timeout(MAX_DURATION);
-
-      const startTime = Date.now();
-
+    it('should process all packages without hanging', (done) => {
       spawn(CLI, ['-t', '-c1', '-s', '--private', 'npm', 'test'], { encoding: 'utf8', cwd: FIXTURE_SUSTAINED }, (err, res) => {
-        const duration = Date.now() - startTime;
-
         if (err) return done(new Error(`CLI failed: ${err.message}`));
 
         // Should process both packages
@@ -210,7 +203,6 @@ describe('cli', () => {
         const completedCount = (output.match(/✓ 50 tests completed/g) || []).length;
 
         assert.equal(completedCount, 2, 'Should process both pkg-a and pkg-b');
-        assert.ok(duration < MAX_DURATION, `Should complete in < ${MAX_DURATION}ms (took ${duration}ms)`);
         done();
       });
     });
