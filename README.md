@@ -38,7 +38,7 @@ The default run processes discovered packages concurrently. Each package command
 
 ### Which folders are searched
 
-`.git` is always skipped. By default `ep` also skips dot-prefixed folders and `node_modules`. `--dot` enters dot-prefixed folders, and `-x, --exclude` adds names or globs to skip. A name also skips folders that start with it, so `-x vendor` skips `vendor-old`.
+`.git` is always skipped. By default `ep` also skips dot-prefixed folders and `node_modules`. `--dot` enters dot-prefixed folders, and `-x, --exclude` adds names or globs to skip. A name also skips folders that start with it, so `-x vendor` skips `vendor-old`. Linked folders are followed, and a folder that several links reach is searched once, so link loops end.
 
 Depth counts `package.json` levels below the current folder, not folders. The `ep` default is 1; the library default is unlimited.
 

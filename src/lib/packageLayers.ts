@@ -31,6 +31,15 @@ export default function packageLayers(options: EachOptions, callback: Callback):
   // depth is relative to the first level of packages (the root's own package.json is not a level, it is included via root: true)
   // depth is the count of package.json files below cwd, so folders without a package.json don't count
   const levels: Record<string, number> = {};
+  // links reach a folder by many routes, loops included, so each real folder is entered once, or again from a shallower level
+  const reals: Record<string, string> = { '.': path.resolve(cwd as string) };
+  try {
+    reals['.'] = fs.realpathSync(reals['.']);
+  } catch (_err) {
+    // the iterator reports an unreadable cwd
+  }
+  const entered: Record<string, number> = {};
+  entered[reals['.']] = 0;
 
   const iterator = new Iterator(cwd as string, {
     filter: function filter(entry: Entry, cb: (err: Error | null, keep: boolean) => void): void {
@@ -49,10 +58,17 @@ export default function packageLayers(options: EachOptions, callback: Callback):
       const parentLevel = levels[parent] || 0;
       // every package below here is at least parentLevel + 1 deep
       if (parentLevel + 1 > depth) return cb(null, false);
-      fs.stat(path.join(entry.fullPath, 'package.json'), (err) => {
-        levels[entry.path] = parentLevel + (err ? 0 : 1);
-        cb(null, true);
-      });
+      const enter = (err: Error | null, real: string): void => {
+        if (err || entered[real] <= parentLevel) return cb(null, false);
+        entered[real] = parentLevel;
+        reals[entry.path] = real;
+        fs.stat(path.join(entry.fullPath, 'package.json'), (err) => {
+          levels[entry.path] = parentLevel + (err ? 0 : 1);
+          cb(null, true);
+        });
+      };
+      if (entry.stats?.isSymbolicLink()) fs.realpath(entry.fullPath, enter);
+      else enter(null, path.join(reals[parent], entry.basename));
     },
     callbacks: true,
     lstat: true,
