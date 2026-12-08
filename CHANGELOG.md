@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1] - 2026-12-07
+
+### Fixed
+
+- `ep` no longer crashes with `Maximum call stack size exceeded` in trees holding a folder with very many entries, such as a home directory. Requires fs-iterator 7.2.0 or later, now the minimum.
+- Linked folders that loop back on themselves no longer stop `ep`. A package reached through several links now runs once.
+
 ## [1.8.0] - 2026-11-18
 
 ### Added
