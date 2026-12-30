@@ -6,15 +6,11 @@ import path from 'path';
 import url from 'url';
 import packageLayers from '../../../src/lib/package-layers.ts';
 import type { EachOptions } from '../../../src/types.ts';
+import { writePackage } from '../../lib/config-fixture.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
 const DIR = path.join(__dirname, '..', '..', '..', '.tmp', `ep-links-${process.pid}`);
 const GROUP = path.join(DIR, 'group');
-
-function writePackage(dir: string, name: string): void {
-  mkdirp.sync(dir);
-  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name }));
-}
 
 // a junction is a directory link that Windows allows without privileges
 function link(target: string, at: string): void {

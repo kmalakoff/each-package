@@ -26,7 +26,7 @@ export interface Run {
   visited: string[];
 }
 
-function writePackage(dir: string, name: string, extra?: object): void {
+export function writePackage(dir: string, name: string, extra?: object): void {
   mkdirp.sync(dir);
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name, ...(extra || {}) }));
 }
