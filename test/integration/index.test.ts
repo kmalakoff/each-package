@@ -5,8 +5,8 @@ import isVersion from 'is-version';
 import path from 'path';
 import Pinkie from 'pinkie-promise';
 import url from 'url';
-import { createScratch, type Scratch, writeConfig } from '../lib/configFixture.ts';
-import getLines from '../lib/getLines.ts';
+import { createScratch, type Scratch, writeConfig } from '../lib/config-fixture.ts';
+import getLines from '../lib/get-lines.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
 const _NODE_MODULES = path.join(__dirname, '..', '..', 'node_modules');

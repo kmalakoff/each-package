@@ -1,6 +1,6 @@
 import getopts from 'getopts-compat';
-import type { ConfigResult, ConfigValues } from './loadConfig.ts';
-import toList from './toList.ts';
+import type { ConfigResult, ConfigValues } from './load-config.ts';
+import toList from './to-list.ts';
 
 const ALIAS = { depth: 'd', concurrency: 'c', topological: 't', failDependents: ['fail-dependents'], expanded: 'e', streaming: 's', private: 'p', exclude: 'x', ignore: 'i', root: 'r', interactive: 'I', version: 'v', help: 'h' };
 const BOOLEAN = ['topological', 'failDependents', 'expanded', 'streaming', 'silent', 'private', 'dot', 'config', 'root', 'interactive', 'version', 'help'];

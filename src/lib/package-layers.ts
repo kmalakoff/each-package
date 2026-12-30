@@ -6,7 +6,7 @@ import removeBOM from 'remove-bom-buffer';
 import match from 'test-match';
 import Graph, { type DependencyGraph } from 'topological-sort-group';
 import { DEFAULT_EXCLUDES, GIT_DIR } from '../constants.ts';
-import toList from './toList.ts';
+import toList from './to-list.ts';
 
 const concurrency = Math.min(64, Math.max(8, (os.cpus()?.length ?? 4) * 8));
 

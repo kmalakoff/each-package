@@ -4,7 +4,7 @@ import { safeRmSync } from 'fs-remove-compat';
 import mkdirp from 'mkdirp-classic';
 import path from 'path';
 import url from 'url';
-import packageLayers from '../../../src/lib/packageLayers.ts';
+import packageLayers from '../../../src/lib/package-layers.ts';
 import type { EachOptions } from '../../../src/types.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));

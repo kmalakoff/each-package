@@ -2,7 +2,7 @@ import assert from 'assert';
 import fs from 'fs';
 import { safeRmSync } from 'fs-remove-compat';
 import path from 'path';
-import { createScratch, type Run, runEp, type Scratch, VISIT, visitArgs, writeConfig, writeConfigDirectory } from '../lib/configFixture.ts';
+import { createScratch, type Run, runEp, type Scratch, VISIT, visitArgs, writeConfig, writeConfigDirectory } from '../lib/config-fixture.ts';
 
 const DEPRECATION = /deprecated/i;
 const NOTICE = /^ep: config /m;

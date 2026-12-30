@@ -1,8 +1,8 @@
 import assert from 'assert';
 import { safeRmSync } from 'fs-remove-compat';
-import packageLayers from '../../../src/lib/packageLayers.ts';
+import packageLayers from '../../../src/lib/package-layers.ts';
 import type { EachOptions } from '../../../src/types.ts';
-import { createScratch, type Scratch, writeConfig } from '../../lib/configFixture.ts';
+import { createScratch, type Scratch, writeConfig } from '../../lib/config-fixture.ts';
 
 describe('packageLayers', () => {
   let scratch: Scratch;

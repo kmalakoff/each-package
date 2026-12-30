@@ -4,7 +4,7 @@ import Queue from 'queue-cb';
 import spawnStreaming from 'spawn-streaming';
 import { createSession } from 'spawn-term';
 import schedule, { type DependencyGraph } from 'topological-scheduler';
-import packageLayers, { type PackageEntry } from './lib/packageLayers.ts';
+import packageLayers, { type PackageEntry } from './lib/package-layers.ts';
 
 import type { EachCallback, EachError, EachOptions, EachResult } from './types.ts';
 

@@ -1,6 +1,6 @@
 import assert from 'assert';
-import type { ConfigResult, ConfigValues } from '../../../src/lib/loadConfig.ts';
-import resolveOptions from '../../../src/lib/resolveOptions.ts';
+import type { ConfigResult, ConfigValues } from '../../../src/lib/load-config.ts';
+import resolveOptions from '../../../src/lib/resolve-options.ts';
 
 const NAME = 'ep';
 const CONFIG_PATH = '/home/user/.config/each-package/config.json';

@@ -5,8 +5,8 @@ import os from 'os';
 import path from 'path';
 import url from 'url';
 import { ERROR_CODE } from './constants.ts';
-import loadConfig, { type ConfigResult } from './lib/loadConfig.ts';
-import resolveOptions, { describeKeys, parse } from './lib/resolveOptions.ts';
+import loadConfig, { type ConfigResult } from './lib/load-config.ts';
+import resolveOptions, { describeKeys, parse } from './lib/resolve-options.ts';
 
 // `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
 // sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.

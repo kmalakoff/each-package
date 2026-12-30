@@ -2,8 +2,8 @@ import assert from 'assert';
 import fs from 'fs';
 import { safeRmSync } from 'fs-remove-compat';
 import path from 'path';
-import loadConfig from '../../../src/lib/loadConfig.ts';
-import { createScratch, type Scratch, writeConfig, writeConfigDirectory } from '../../lib/configFixture.ts';
+import loadConfig from '../../../src/lib/load-config.ts';
+import { createScratch, type Scratch, writeConfig, writeConfigDirectory } from '../../lib/config-fixture.ts';
 
 describe('loadConfig', () => {
   let scratch: Scratch;

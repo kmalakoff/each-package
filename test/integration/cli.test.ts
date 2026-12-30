@@ -4,7 +4,7 @@ import fs from 'fs';
 import isVersion from 'is-version';
 import path from 'path';
 import url from 'url';
-import getLines from '../lib/getLines.ts';
+import getLines from '../lib/get-lines.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
 const CLI = path.join(__dirname, '..', '..', 'bin', 'cli.js');
